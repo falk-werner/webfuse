@@ -5,13 +5,7 @@
         "context": "..",
         "target": "devcontainer"
     },
-    "remoteUser": "user",
-    "mounts": [{
-        "source": "${localEnv:HOME}/.ssh",
-        "target": "/home/user/.ssh",
-        "type": "bind"
-    }],
-    
+    "remoteUser": "ubuntu",    
     "customizations": {
         "vscode": {
             "extensions": [],
