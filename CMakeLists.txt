@@ -17,6 +17,7 @@ add_library(webfuse_static STATIC
     ${CMAKE_CURRENT_BINARY_DIR}/version.cpp
     src/webfuse/webfuse.cpp
     src/webfuse/provider.cpp
+    src/webfuse/provider_filesystem.cpp
     src/webfuse/fuse.cpp
     src/webfuse/request_type.cpp
     src/webfuse/response_type.cpp
@@ -108,6 +109,7 @@ if(NOT(WITHOUT_TEST))
         test-src/integration/test_mkdir.cpp
         test-src/integration/test_rmdir.cpp
         test-src/integration/test_statfs.cpp
+        test-src/integration/test_provider_filesystem.cpp
     )
 
     target_include_directories(integration_tests PRIVATE test-src/integration ${GTEST_INCLUDE_DIRS} ${GMOCK_INCLUDE_DIRS})
