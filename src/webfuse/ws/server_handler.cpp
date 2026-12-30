@@ -66,11 +66,9 @@ int server_handler::filter_connection(lws * wsi)
     {
         return authenticate_via_header(wsi);
     }
-    else
-    {
-        // already connected: refuse
-        return -1;
-    }
+
+    // already connected: refuse
+    return -1;
 }
 
 int server_handler::on_established(lws * wsi)
