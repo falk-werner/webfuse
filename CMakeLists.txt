@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(webfuse VERSION 2.0.0)
+project(webfuse VERSION 2.0.2)
 
 option(WITHOUT_PROVIDER "Disabled build of webfuse provider" OFF)
 option(WITHOUT_TEST "Disables unit and integration tests" OFF)
