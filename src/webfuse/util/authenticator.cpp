@@ -60,7 +60,7 @@ bool authenticator::authenticate(std::string const & token)
     }
     else if (pid > 0)
     {
-        write(fds[1], reinterpret_cast<void const*>(token.c_str()), token.size());
+        auto const written = write(fds[1], reinterpret_cast<void const*>(token.c_str()), token.size());
         close(fds[1]);
 
         // parent
@@ -74,7 +74,19 @@ bool authenticator::authenticate(std::string const & token)
         }
 
         close(fds[0]);
-        result = (exit_status == EXIT_SUCCESS);        
+        if (written == token.size())
+        {
+            result = (exit_status == EXIT_SUCCESS);
+        }
+        else
+        {
+            // NOTE: we fail, if the token is not transferred completly to
+            //       the authenticator. Maybe we at least try to write the
+            //       missing bytes. However, a to is not expected to be
+            //       very large, so it should be processed with a single
+            //       write.
+            result = false;
+        }
     }
 
     return result;
