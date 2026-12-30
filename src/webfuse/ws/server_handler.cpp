@@ -62,7 +62,15 @@ server_handler::server_handler(std::string const & auth_app, std::string const &
 
 int server_handler::filter_connection(lws * wsi)
 {
-    return authenticate_via_header(wsi);
+    if (nullptr == connection)
+    {
+        return authenticate_via_header(wsi);
+    }
+    else
+    {
+        // already connected: refuse
+        return -1;
+    }
 }
 
 int server_handler::on_established(lws * wsi)
