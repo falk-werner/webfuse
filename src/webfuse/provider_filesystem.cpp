@@ -17,7 +17,7 @@ provider_filesystem::provider_filesystem(std::string const & base_path, std::str
 {
     struct stat info;
     int const rc = stat(base_path_.c_str(), &info);
-    if (!S_ISDIR(info.st_mode))
+    if ((rc != 0) || (!S_ISDIR(info.st_mode)))
     {
         throw std::runtime_error("path is not a directory");
     }
